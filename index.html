@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Vị Việt — thư viện ảnh tương tác khám phá những món ăn đặc sắc của Việt Nam."
+    />
+    <title>Vị Việt | Interactive Photo Gallery</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b8402c'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' font-style='italic' font-weight='700' fill='%23f4f0e6'%3EV%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#gallery">Đi đến thư viện ảnh</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Vị Việt — về đầu trang">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>
+          <strong>Vị Việt</strong>
+          <small>Vietnam on a plate</small>
+        </span>
+      </a>
+
+      <nav aria-label="Điều hướng chính">
+        <a href="#gallery">Thư viện</a>
+        <a href="#story">Câu chuyện</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span></span>
+            Tinh hoa ẩm thực Việt
+          </p>
+          <h1 id="hero-title">
+            Một vòng Việt Nam
+            <em>qua từng món ngon.</em>
+          </h1>
+          <p class="hero-intro">
+            Từ bát phở nghi ngút khói đến chiếc bánh xèo vàng giòn — mỗi món
+            ăn là một câu chuyện về vùng đất, con người và ký ức.
+          </p>
+          <a class="primary-action" href="#gallery">
+            Khám phá ngay
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="hero-stat" aria-label="Thông tin bộ sưu tập">
+          <strong>06</strong>
+          <span>Món ăn<br />đặc sắc</span>
+        </div>
+      </section>
+
+      <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <span></span>
+              Bộ sưu tập
+            </p>
+            <h2 id="gallery-title">Chạm vào hương vị</h2>
+          </div>
+          <p class="gallery-guide">
+            Di chuột hoặc dùng phím Tab để khám phá từng món ăn.
+          </p>
+        </div>
+
+        <div class="showcase">
+          <div
+            id="image"
+            class="image-display"
+            role="img"
+            aria-live="polite"
+            aria-label="Khu vực hiển thị món ăn được chọn"
+          >
+            Hover over an image below to display here.
+          </div>
+
+          <aside class="dish-info" aria-live="polite">
+            <div>
+              <p class="dish-number" id="dish-number">01 — 06</p>
+              <p class="dish-region" id="dish-region">BẮC · TRUNG · NAM</p>
+            </div>
+            <div>
+              <h3 id="dish-title">Chọn một món ăn</h3>
+              <p id="dish-description">
+                Mỗi món ăn Việt là sự cân bằng tinh tế giữa hương, sắc, vị và
+                cách người Việt sẻ chia một bữa cơm.
+              </p>
+            </div>
+            <div class="ingredient-line" aria-hidden="true">
+              <span>Thơm</span>
+              <span>Đậm đà</span>
+              <span>Trọn vị</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="thumbnail-grid" aria-label="Danh sách món ăn">
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/pho-bo.webp"
+              alt="Phở bò Hà Nội với nước dùng trong, thịt bò mềm và rau thơm"
+              tabindex="0"
+              role="button"
+              data-index="01"
+              data-title="Phở bò"
+              data-region="Hà Nội · Miền Bắc"
+              data-description="Nước dùng ninh trong nhiều giờ, thơm quế hồi, ôm lấy bánh phở mềm và những lát thịt bò vừa chín tới."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>01</span>
+              <div>
+                <strong>Phở bò</strong>
+                <small>Hà Nội</small>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/banh-mi.webp"
+              alt="Bánh mì Sài Gòn giòn rụm với thịt nướng, đồ chua và rau thơm"
+              tabindex="0"
+              role="button"
+              data-index="02"
+              data-title="Bánh mì"
+              data-region="Sài Gòn · Miền Nam"
+              data-description="Ổ bánh nóng giòn đầy đặn thịt nướng, pa-tê, đồ chua và ngò rí — nhanh gọn mà rực rỡ đủ tầng hương vị."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>02</span>
+              <div>
+                <strong>Bánh mì</strong>
+                <small>Sài Gòn</small>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/bun-cha.webp"
+              alt="Bún chả Hà Nội với thịt nướng than hoa, bún tươi và rau sống"
+              tabindex="0"
+              role="button"
+              data-index="03"
+              data-title="Bún chả"
+              data-region="Hà Nội · Miền Bắc"
+              data-description="Chả nướng xém cạnh thơm lừng, chan trong bát nước mắm chua ngọt, ăn cùng bún trắng và một rổ rau xanh."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>03</span>
+              <div>
+                <strong>Bún chả</strong>
+                <small>Hà Nội</small>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/banh-xeo.webp"
+              alt="Bánh xèo miền Tây vàng giòn với tôm thịt, giá và rau xanh"
+              tabindex="0"
+              role="button"
+              data-index="04"
+              data-title="Bánh xèo"
+              data-region="Miền Tây · Nam Bộ"
+              data-description="Vỏ bánh vàng óng, giòn tan ôm lấy tôm thịt và giá đỗ, cuốn trong lá xanh rồi chấm nước mắm chua ngọt."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>04</span>
+              <div>
+                <strong>Bánh xèo</strong>
+                <small>Miền Tây</small>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/com-tam.webp"
+              alt="Cơm tấm Sài Gòn với sườn nướng, bì, chả trứng và mỡ hành"
+              tabindex="0"
+              role="button"
+              data-index="05"
+              data-title="Cơm tấm"
+              data-region="Sài Gòn · Miền Nam"
+              data-description="Hạt cơm tấm nhỏ mềm bên miếng sườn nướng đậm vị, thêm bì, chả trứng và chút mỡ hành thơm béo."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>05</span>
+              <div>
+                <strong>Cơm tấm</strong>
+                <small>Sài Gòn</small>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="food-card">
+            <img
+              class="preview"
+              src="assets/images/goi-cuon.webp"
+              alt="Gỏi cuốn Nam Bộ tươi mát với tôm thịt, bún và rau thơm"
+              tabindex="0"
+              role="button"
+              data-index="06"
+              data-title="Gỏi cuốn"
+              data-region="Nam Bộ · Miền Nam"
+              data-description="Lớp bánh tráng trong veo gói tôm, thịt, bún và rau thơm, chấm cùng tương đậu phộng béo bùi."
+              onmouseover="upDate(this)"
+              onmouseout="unDo()"
+              onfocus="upDate(this)"
+              onblur="unDo()"
+              onclick="upDate(this)"
+            />
+            <figcaption>
+              <span>06</span>
+              <div>
+                <strong>Gỏi cuốn</strong>
+                <small>Nam Bộ</small>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="story-section" id="story" aria-labelledby="story-title">
+        <p class="story-quote" aria-hidden="true">“</p>
+        <div>
+          <p class="eyebrow light">
+            <span></span>
+            Câu chuyện Vị Việt
+          </p>
+          <h2 id="story-title">
+            Không chỉ là món ăn,<br />
+            đó còn là <em>nỗi nhớ.</em>
+          </h2>
+        </div>
+        <p>
+          Ẩm thực Việt bắt đầu từ những nguyên liệu bình dị và trở nên đặc biệt
+          bởi sự chăm chút. Mỗi miền một khẩu vị, nhưng ở đâu cũng có sự hài hòa
+          và tinh thần sum vầy quanh mâm cơm.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span><strong>Vị Việt</strong></span>
+      </a>
+      <p>JavaScript Interactive Photo Gallery</p>
+      <p>Made with care in Vietnam · 2026</p>
+    </footer>
+  </body>
+</html>
